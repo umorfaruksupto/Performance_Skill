@@ -76,7 +76,7 @@ Guardrails: accessibility (focus order, alt text, reduced motion), SEO (content 
 **Common causes and fixes:**
 - **N+1 queries** → eager loading (`select_related`/`prefetch_related`, `includes`, `JOIN FETCH`, `with`), or one `WHERE id IN (...)` batch (DataLoader pattern). Add a query-count assertion as a regression test.
 - **Missing or unusable index** (Seq Scan on a large table with selective filter; sort spilling to disk) → composite index matching `WHERE` equality columns first, then range/`ORDER BY`. Check the index is usable: functions on the column (`LOWER(email)`), implicit casts, leading wildcards (`LIKE '%x'`), and `OR` across columns defeat it. Indexes cost write speed and storage; check write-heavy tables.
-- **Creating indexes on large live tables** → `CREATE INDEX CONCURRENTLY` (Postgres) or online DDL; treat as a migration requiring explicit approval.
+- **Creating indexes on large live tables** → `CREATE INDEX CONCURRENTLY` (Postgres) or online DDL; propose it as a migration; do not run it against a live database without explicit user approval.
 - **`SELECT *` and wide rows** → select needed columns; covering indexes (`INCLUDE`) for hot reads.
 - **OFFSET pagination on deep pages** → keyset/cursor pagination (`WHERE (created_at, id) < (...) ORDER BY ... LIMIT n`).
 - **`COUNT(*)` on big tables for UI badges** → approximate counts, cached counters, or "more than N".
