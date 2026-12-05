@@ -75,7 +75,7 @@ Make one attributable change at a time. Pick changes in this order of leverage, 
 3. **Do it once** — memoize, cache with an explicit invalidation story, precompute, reuse connections and clients.
 4. **Do it cheaper** — better algorithm or data structure, streaming instead of buffering, native/vectorized operations, compression, smaller models for simple AI tasks.
 5. **Do it concurrently or elsewhere** — parallelize independent I/O, move work off the request path (queue/background), push to edge/CDN.
-6. **Add capacity** — scale or upsize, only after the above, and with a cost estimate.
+6. **Add capacity** — recommend scaling or upsizing only after the above, with a cost estimate, for the user to apply. Do not change infrastructure yourself.
 
 Preserve contracts, ordering, permissions and tenant isolation, consistency, idempotency, cancellation, timeouts, and failure behavior. Every cache needs a stated key, TTL or invalidation trigger, and what happens on a stale read. Keep changes reversible (feature flag or config where risk is real). Never weaken validation, observability, security, or test coverage to improve a score.
 

@@ -190,4 +190,4 @@ Never trade away safety filters, grounding, or eval quality for speed without ma
 
 **Confirm cheaply:** platform init duration metrics (e.g., Lambda `Init Duration`), compare first vs subsequent invocations.
 
-**Fixes:** smaller deployment package and fewer/lazier imports, initialise clients outside the handler and reuse across invocations, avoid VPC attachment unless needed (or use platform improvements), more memory (also raises CPU on many platforms — measure cost per invocation), provisioned concurrency / min instances for latency-critical paths (state the standing cost), lighter runtimes for hot paths.
+**Fixes:** smaller deployment package and fewer/lazier imports, initialise clients outside the handler and reuse across invocations, avoid VPC attachment unless needed (or use platform improvements), more memory (also raises CPU on many platforms — measure cost per invocation), recommend provisioned concurrency / min instances for latency-critical paths (state the standing cost; the user applies it), lighter runtimes for hot paths.
